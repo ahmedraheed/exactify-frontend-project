@@ -1,32 +1,44 @@
 import Image from 'next/image';
 import type { Product } from '@/data/products';
-import Button from '@/components/Button';
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group overflow-hidden rounded-[2rem] border border-slate-800/70 bg-slate-900/90 shadow-xl shadow-slate-950/20 transition hover:-translate-y-1 hover:border-cyan-500/50">
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),_transparent_25%),radial-gradient(circle_at_bottom_right,_rgba(139,92,246,0.18),_transparent_20%)]" />
-        <div className="relative px-6 pt-6">
-          <span className="inline-flex rounded-full bg-slate-950/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">
+    <article className="overflow-hidden rounded-3xl bg-white shadow-lg transition duration-300 hover:shadow-2xl hover:-translate-y-2">
+      {/* Badge Section */}
+      <div className="relative bg-white px-6 pt-6">
+        <div className="flex items-center justify-between">
+          <div className="h-8 w-16 rounded bg-slate-200" /> {/* Brand logo placeholder */}
+          <span className="inline-flex rounded-full bg-teal-400 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
             {product.label}
           </span>
         </div>
-        <div className="relative mx-auto flex h-56 w-full items-center justify-center pb-5 sm:h-64">
-          <Image src={product.image} alt={product.name} width={260} height={260} className="h-full w-auto" />
-        </div>
       </div>
 
-      <div className="space-y-4 px-6 pb-6 pt-4 sm:px-7">
-        <div className="flex items-center justify-between gap-3 text-sm text-slate-400">
-          <span className="rounded-full bg-slate-800/80 px-3 py-1 text-slate-300">{product.category}</span>
-          <span className="font-semibold text-cyan-300">{product.price}</span>
-        </div>
+      {/* Image Section */}
+      <div className="flex justify-center bg-white px-6 py-8">
+        <Image src={product.image} alt={product.name} width={200} height={200} className="h-48 w-auto object-contain" />
+      </div>
+
+      {/* Content Section */}
+      <div className="space-y-4 px-6 pb-6">
         <div>
-          <h3 className="text-xl font-semibold text-white">{product.name}</h3>
-          <p className="mt-2 text-sm leading-6 text-slate-400">{product.description}</p>
+          <h3 className="text-center text-2xl font-bold tracking-tight text-pink-600">{product.name}</h3>
         </div>
-        <Button variant="secondary" className="w-full">View product</Button>
+
+        <p className="text-center text-sm leading-6 text-slate-700">{product.description}</p>
+
+        <div className="space-y-2 border-t border-slate-100 pt-4 text-center text-xs text-slate-600">
+          <p>כל התיבה כוללת: 14 יח' במ"א (14) | 50' גובה | 6 דוגריום בקופסה</p>
+          <p className="font-semibold">משקל קופסה: 2.24 גרם</p>
+          <p>SKU: 692102235010573</p>
+        </div>
+
+        <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+          <span className="text-lg font-bold text-slate-900">{product.price}</span>
+          <button className="flex-1 rounded-full bg-pink-600 px-6 py-3 text-sm font-bold text-white transition duration-200 hover:bg-pink-700 hover:shadow-lg">
+            צפה במוצר
+          </button>
+        </div>
       </div>
     </article>
   );
