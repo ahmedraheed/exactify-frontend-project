@@ -1,0 +1,12 @@
+<svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="320" rx="48" fill="#1E0F2F"/>
+  <circle cx="160" cy="160" r="96" fill="url(#paint0_radial)"/>
+  <path d="M130 132C138 114 160 104 178 112" stroke="#DDD6FE" stroke-width="14" stroke-linecap="round"/>
+  <path d="M114 182C124 200 146 210 168 206" stroke="#A78BFA" stroke-width="16" stroke-linecap="round"/>
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 160) rotate(90) scale(96)">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+</svg>

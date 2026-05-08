@@ -1,6 +1,6 @@
 # Frontend Project
 
-Next.js app scaffolded for a responsive React project with TailwindCSS, Redux, Axios, ESLint, Prettier, and Jest.
+Next.js product catalog scaffold with TailwindCSS, reusable components, local static image assets, Redux store support, ESLint, Prettier, and Jest.
 
 ## Setup
 
@@ -9,7 +9,7 @@ Next.js app scaffolded for a responsive React project with TailwindCSS, Redux, A
    npm install
    ```
 
-2. Start local dev server:
+2. Start local development server:
    ```bash
    npm run dev
    ```
@@ -27,7 +27,9 @@ Next.js app scaffolded for a responsive React project with TailwindCSS, Redux, A
 ## Project structure
 
 - `pages/` - page routes using Next.js Pages Router
-- `components/` - reusable UI components
-- `store/` - Redux Toolkit store and slices
+- `components/` - reusable UI components (buttons, header, cards)
+- `public/images/` - static SVG assets used in product cards
+- `data/` - local product catalog data used by `getStaticProps`
 - `styles/` - global Tailwind CSS styles
+- `store/` - Redux Toolkit store and slices
 - `__tests__/` - Jest + React Testing Library tests
