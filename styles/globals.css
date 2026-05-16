@@ -13,8 +13,8 @@ html {
 
 body {
   min-height: 100vh;
-  background: linear-gradient(180deg, #fcd34d 0%, #fbbf24 35%, #fef08a 100%);
-  color: #1f2937;
+  background: #eef0f2;
+  color: #111827;
 }
 
 * {

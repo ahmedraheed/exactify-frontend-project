@@ -2,9 +2,9 @@ import { render, screen } from '@testing-library/react';
 import Home, { getStaticProps } from '@/pages/index';
 
 describe('Home page', () => {
-  it('renders the hero heading', () => {
+  it('renders the catalog header', () => {
     render(<Home products={[]} />);
-    expect(screen.getByText(/Candy & toy collections for every gift shelf/i)).toBeInTheDocument();
+    expect(screen.getByText(/קטלוג מוצרים/i)).toBeInTheDocument();
   });
 
   it('returns products via getStaticProps', async () => {

@@ -1,13 +1,22 @@
 import type { ReactNode } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import Header from './Header';
 
-export default function Layout({ children }: { children: ReactNode }) {
+type LayoutProps = {
+  children: ReactNode;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+};
+
+export default function Layout({ children, searchQuery, setSearchQuery }: LayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-b from-yellow-300 via-amber-200 to-yellow-100">
-      <Header />
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">{children}</main>
-      <Footer />
+    <div className="min-h-screen bg-[#f1f1f1] flex flex-col">
+
+      <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      <div className="flex-grow bg-gradient-to-b from-[#fcd380] via-[#c6c68b] to-[#9cb288]">
+        <main className="mx-auto w-full max-w-[1400px] px-2 sm:px-4 py-8">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
